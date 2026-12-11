@@ -11,5 +11,5 @@ export const LandingPage = () => {
         <img className="photo" src="/canoe-damian.jpg" alt="Canoe in water" />
       </div>
     </div>
-  );
+  )
 };

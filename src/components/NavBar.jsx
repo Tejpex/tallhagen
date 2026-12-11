@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom"
-import { NavLink } from "react-router-dom"
+import { Link, NavLink } from "react-router"
 import mermaidIcon from "/mermaid-color.png"
 
 export const NavBar = () => {
