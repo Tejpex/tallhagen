@@ -7,7 +7,7 @@ export const PlanPage = () => {
     {
       question: "Vad är syftet med planeringssidan?",
       type: "text",
-      answer: ""
+      answer: "",
       options: []
     },
   ]
