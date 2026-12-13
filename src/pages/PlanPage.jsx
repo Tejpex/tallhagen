@@ -55,17 +55,38 @@ export const PlanPage = () => {
     },
     {
       id: 8,
+      question: "Hur ska ni ta er dit och hem?",
+      type: "text",
+      answer: "",
+      options: [],
+    },
+    {
+      id: 9,
       question: "Vilken mat ska ni äta?",
       type: "text",
       answer: "",
       options: [],
-    }
+    },
+    {
+      id: 10,
+      question: "Hur mycket ska det kosta?",
+      type: "text",
+      answer: "",
+      options: [],
+    },
+    {
+      id: 11,
+      question: "Vem ska ta emot betalningen?",
+      type: "text",
+      answer: "",
+      options: [],
+    },
   ]
 
   const [planData, setPlanData] = useState(questions)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
-  const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}! Vi ska vara på ${planData[2].answer}. ${planData[3].answer} bokar stugan. Vi ska göra följande aktiviteter: ${planData[4].answer}. Vi träffas klockan ${planData[5].answer} och åker hem klockan ${planData[6].answer}. Vi ska äta ${planData[7].answer}.`
+  const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}! Vi ska ägna oss åt att ${planData[4].answer}. Plats: ${planData[2].answer}. Vi tar oss dit denom att ${planData[7].answer}. Vi träffas klockan ${planData[5].answer} och åker hem klockan ${planData[6].answer}. För att anmäla dig ska du betala ${planData[9].answer} till ${planData[10].answer}. ${planData[3].answer} bokar stugan. Vi ska äta ${planData[8].answer}.`
 
   return (
     <div>
