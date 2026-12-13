@@ -21,7 +21,7 @@ export const PlanPage = () => {
     {
       id: 3,
       question: "Var ska ni vara?",
-      type: "text",
+      type: "choose",
       answer: "",
       options: ["Horsö", "Sjömansgatan", "Annat"],
     },
@@ -65,7 +65,7 @@ export const PlanPage = () => {
   const [planData, setPlanData] = useState(questions)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
-  const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}!`
+  const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}! Vi ska vara på ${planData[2].answer}. ${planData[3].answer} bokar stugan. Vi ska göra följande aktiviteter: ${planData[4].answer}. Vi träffas klockan ${planData[5].answer} och åker hem klockan ${planData[6].answer}. Vi ska äta ${planData[7].answer}.`
 
   return (
     <div>
@@ -76,11 +76,30 @@ export const PlanPage = () => {
           <p>Planera er egen hajk genom att svara på följande frågor.</p>
           <div className="question-card">
             <p>{questions[currentQuestionIndex].question}</p>
-            <input type="text" className="text-input" value={planData[currentQuestionIndex].answer} onChange={(e) => {
-              const newPlanData = [...planData]
-              newPlanData[currentQuestionIndex].answer = e.target.value
-              setPlanData(newPlanData)
-            }} />
+            {questions[currentQuestionIndex].type === "choose" && (
+              <div className="options-container">
+                {questions[currentQuestionIndex].options.map((option, index) => (
+                  <button
+                    key={index}
+                    className="option-button"
+                    onClick={() => {
+                      const newPlanData = [...planData]
+                      newPlanData[currentQuestionIndex].answer = option
+                      setPlanData(newPlanData)
+                    }}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            )}
+            {questions[currentQuestionIndex].type === "text" && (
+              <input type="text" className="text-input" value={planData[currentQuestionIndex].answer} onChange={(e) => {
+                const newPlanData = [...planData]
+                newPlanData[currentQuestionIndex].answer = e.target.value
+                setPlanData(newPlanData)
+              }} />
+            )}
             <div className="button-container">
               <button className="navigation-button" onClick={() => {
                 if (currentQuestionIndex > 0) {
