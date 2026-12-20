@@ -102,7 +102,7 @@ export const PlanPage = () => {
     }
   }
 
-  const handlers = useSwipeable({
+  const swipeHandlers = useSwipeable({
     onSwipedLeft: nextQuestion,
     onSwipedRight: lastQuestion,
     preventScrollOnSwipe: true,
@@ -115,7 +115,7 @@ export const PlanPage = () => {
         <div className="info-box">
           <h2>Planera er egen hajk</h2>
           <p>Planera er egen hajk genom att svara på följande frågor.</p>
-          <div className="question-card" {...handlers}>
+          <div className="question-card" {...swipeHandlers}>
             <p>{questions[currentQuestionIndex].question}</p>
             {questions[currentQuestionIndex].type === "choose" && (
               <div className="options-container">
