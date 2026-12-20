@@ -43,42 +43,71 @@ export const PlanPage = () => {
     },
     {
       id: 6,
+      question:
+        "Ska ni bara vara på ett ställe? Eller ska ni förflytta er, genom t.ex. vandring?",
+      type: "choose",
+      answer: "",
+      options: ["Stanna på en plats", "Flytta på oss"],
+    },
+    {
+      id: 15,
+      question:"Behövs det någon speciell utrustning till aktiviteterna? Vad?",
+      type: "text",
+      answer: "",
+      options: ["Stanna på en plats", "Flytta på oss"],
+    },
+    {
+      id: 7,
       question: "Vilken tid ska ni träffas?",
       type: "text",
       answer: "",
       options: [],
     },
     {
-      id: 7,
+      id: 8,
       question: "Vilken tid ska ni åka hem?",
       type: "text",
       answer: "",
       options: [],
     },
     {
-      id: 8,
+      id: 9,
       question: "Hur ska ni ta er dit och hem?",
       type: "text",
       answer: "",
       options: [],
     },
     {
-      id: 9,
+      id: 10,
       question: "Vilken mat ska ni äta?",
       type: "text",
       answer: "",
       options: [],
     },
     {
-      id: 10,
+      id: 11,
       question: "Hur mycket ska det kosta?",
       type: "text",
       answer: "",
       options: [],
     },
     {
-      id: 11,
+      id: 12,
       question: "Vem ska ta emot betalningen?",
+      type: "text",
+      answer: "",
+      options: [],
+    },
+    {
+      id: 13,
+      question: "Vem skickar ut info till alla inbjudna?",
+      type: "text",
+      answer: "",
+      options: [],
+    },
+    {
+      id: 14,
+      question: "Vilka ingredienser behövs till maten ni ska äta?",
       type: "text",
       answer: "",
       options: [],
@@ -88,7 +117,12 @@ export const PlanPage = () => {
   const [planData, setPlanData] = useState(questions)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
-  const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}! Vi ska ägna oss åt att ${planData[4].answer}. Plats: ${planData[2].answer}. Vi tar oss dit denom att ${planData[7].answer}. Vi träffas klockan ${planData[5].answer} och åker hem klockan ${planData[6].answer}. För att anmäla dig ska du betala ${planData[9].answer} till ${planData[10].answer}. ${planData[3].answer} bokar stugan. Vi ska äta ${planData[8].answer}.`
+  const findAnswer = (id) => {
+    const question = planData.find((q) => q.id === id)
+    return question?.answer ?? ""
+  }
+
+  const result = `${findAnswer(1)} är välkomna på hajk den ${findAnswer(2)}! Vi ska ägna oss åt att ${findAnswer(5)} och vi tänkte vara i/på ${findAnswer(3)}. Vi tar oss dit genom att ${findAnswer(9)}. Vi träffas klockan ${findAnswer(7)} och åker hem klockan ${findAnswer(8)}. För att anmäla dig ska du betala ${findAnswer(11)} till ${findAnswer(12)}. ${findAnswer(4)} bokar stugan. ${findAnswer(13)} skickar ut information till de som är inbjudna. Vi ska äta ${findAnswer(10)}. Till detta behövs det ${findAnswer(14)}.`
 
   const nextQuestion = () => {
     if (currentQuestionIndex < questions.length - 1) {
@@ -128,6 +162,7 @@ export const PlanPage = () => {
                         const newPlanData = [...planData]
                         newPlanData[currentQuestionIndex].answer = option
                         setPlanData(newPlanData)
+                        nextQuestion()
                       }}
                     >
                       {option}
