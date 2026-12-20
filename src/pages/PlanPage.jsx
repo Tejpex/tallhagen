@@ -1,5 +1,7 @@
-import { NavBar } from "../components/NavBar"
+import { useSwipeable } from "react-swipeable"
 import { useState } from "react"
+
+import { NavBar } from "../components/NavBar"
 import "./PlanPage.css"
 
 export const PlanPage = () => {
@@ -88,6 +90,24 @@ export const PlanPage = () => {
 
   const result = `${planData[0].answer} är välkomna på hajk den ${planData[1].answer}! Vi ska ägna oss åt att ${planData[4].answer}. Plats: ${planData[2].answer}. Vi tar oss dit denom att ${planData[7].answer}. Vi träffas klockan ${planData[5].answer} och åker hem klockan ${planData[6].answer}. För att anmäla dig ska du betala ${planData[9].answer} till ${planData[10].answer}. ${planData[3].answer} bokar stugan. Vi ska äta ${planData[8].answer}.`
 
+  const nextQuestion = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1)
+    }
+  }
+
+  const lastQuestion = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(currentQuestionIndex - 1)
+    }
+  }
+
+  const handlers = useSwipeable({
+    onSwipedLeft: nextQuestion,
+    onSwipedRight: lastQuestion,
+    preventScrollOnSwipe: true,
+  })
+
   return (
     <div>
       <NavBar />
@@ -95,45 +115,44 @@ export const PlanPage = () => {
         <div className="info-box">
           <h2>Planera er egen hajk</h2>
           <p>Planera er egen hajk genom att svara på följande frågor.</p>
-          <div className="question-card">
+          <div className="question-card" {...handlers}>
             <p>{questions[currentQuestionIndex].question}</p>
             {questions[currentQuestionIndex].type === "choose" && (
               <div className="options-container">
-                {questions[currentQuestionIndex].options.map((option, index) => (
-                  <button
-                    key={index}
-                    className="option-button"
-                    onClick={() => {
-                      const newPlanData = [...planData]
-                      newPlanData[currentQuestionIndex].answer = option
-                      setPlanData(newPlanData)
-                    }}
-                  >
-                    {option}
-                  </button>
-                ))}
+                {questions[currentQuestionIndex].options.map(
+                  (option, index) => (
+                    <button
+                      key={index}
+                      className="option-button"
+                      onClick={() => {
+                        const newPlanData = [...planData]
+                        newPlanData[currentQuestionIndex].answer = option
+                        setPlanData(newPlanData)
+                      }}
+                    >
+                      {option}
+                    </button>
+                  ),
+                )}
               </div>
             )}
             {questions[currentQuestionIndex].type === "text" && (
-              <input type="text" className="text-input" value={planData[currentQuestionIndex].answer} onChange={(e) => {
-                const newPlanData = [...planData]
-                newPlanData[currentQuestionIndex].answer = e.target.value
-                setPlanData(newPlanData)
-              }} />
+              <input
+                type="text"
+                className="text-input"
+                value={planData[currentQuestionIndex].answer}
+                onChange={(e) => {
+                  const newPlanData = [...planData]
+                  newPlanData[currentQuestionIndex].answer = e.target.value
+                  setPlanData(newPlanData)
+                }}
+              />
             )}
             <div className="button-container">
-              <button className="navigation-button" onClick={() => {
-                if (currentQuestionIndex > 0) {
-                  setCurrentQuestionIndex(currentQuestionIndex - 1)
-                }
-              }}>
+              <button className="navigation-button" onClick={lastQuestion}>
                 Gå tillbaka
               </button>
-              <button className="navigation-button" onClick={() => {
-                if (currentQuestionIndex < questions.length - 1) {
-                  setCurrentQuestionIndex(currentQuestionIndex + 1)
-                }
-              }}>
+              <button className="navigation-button" onClick={nextQuestion}>
                 Nästa fråga
               </button>
             </div>
